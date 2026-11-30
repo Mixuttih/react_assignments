@@ -6,7 +6,7 @@ const TempCounter = () => {
   return (
     <div>
       <p>You clicked {count} times</p>
-      <button onClick={() => setCount(count + 1)}>
+      <button className="my-[10px] cursor-pointer rounded-[5px] border-0 bg-[#363636] p-[10px] text-white" onClick={() => setCount(count + 1)}>
         Click me
       </button>
     </div>

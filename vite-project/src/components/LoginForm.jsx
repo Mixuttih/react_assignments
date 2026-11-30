@@ -27,8 +27,8 @@ const LoginForm = () => {
   return (
     <>
       <h1>Login</h1>
-      <form onSubmit={handleSubmit}>
-          <div>
+      <form className="flex flex-col items-center justify-center" onSubmit={handleSubmit}>
+          <div className="flex w-[80%] flex-col">
               <label htmlFor="loginuser">Username</label>
               <input
                   name="username"
@@ -36,9 +36,10 @@ const LoginForm = () => {
                   id="loginuser"
                   onChange={handleInputChange}
                   autoComplete="username"
+                  className="my-[10px] rounded-[5px] border border-[#ccc] p-[10px]"
               />
           </div>
-          <div>
+          <div className="flex w-[80%] flex-col">
               <label htmlFor="loginpassword">Password</label>
               <input
                   name="password"
@@ -46,9 +47,10 @@ const LoginForm = () => {
                   id="loginpassword"
                   onChange={handleInputChange}
                   autoComplete="current-password"
+                  className="my-[10px] rounded-[5px] border border-[#ccc] p-[10px]"
               />
           </div>
-          <button type="submit">Login</button>
+          <button className="my-[10px] cursor-pointer rounded-[5px] border-0 bg-[#363636] p-[10px] text-white" type="submit">Login</button>
       </form>
     </>
   )

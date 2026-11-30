@@ -32,11 +32,11 @@ const Example = () => {
   return (
     <div>
       <h2>Count: {count}</h2>
-      <button onClick={() => setCount(count + 1)}>Increment</button>
+      <button className="my-[10px] cursor-pointer rounded-[5px] border-0 bg-[#363636] p-[10px] text-white" onClick={() => setCount(count + 1)}>Increment</button>
       <br></br>
       <textarea ref={inputRef} placeholder="Type something..." />
       <br></br>
-      <button onClick={handleFocus}>Focus Input</button>
+      <button className="my-[10px] cursor-pointer rounded-[5px] border-0 bg-[#363636] p-[10px] text-white" onClick={handleFocus}>Focus Input</button>
     </div>
   )
 }

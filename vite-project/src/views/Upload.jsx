@@ -33,45 +33,49 @@ const Upload = () => {
      return (
          <>
              <h1>Upload</h1>
-             <form onSubmit={handleSubmit}>
-                 <div>
+             <form className="flex flex-col items-center justify-center" onSubmit={handleSubmit}>
+                 <div className="flex w-[80%] flex-col">
                      <label htmlFor="title">Title</label>
                      <input
                          name="title"
                          type="text"
                          id="title"
                          onChange={handleInputChange}
+                         className="my-[10px] rounded-[5px] border border-[#ccc] p-[10px]"
                      />
                  </div>
-                 <div>
+                 <div className="flex w-[80%] flex-col">
                      <label htmlFor="description">Description</label>
                      <textarea
                          name="description"
                          rows={5}
                          id="description"
                          onChange={handleInputChange}
+                         className="my-[10px] rounded-[5px] border border-[#ccc] p-[10px]"
                      ></textarea>
                  </div>
-                 <div>
+                 <div className="flex w-[80%] flex-col">
                      <label htmlFor="file">File</label>
                      <input
                          name="file"
                          type="file"
                          id="file"
                          accept="image/*, video/*"
-                     onChange={handleFileChange}
+                         onChange={handleFileChange}
+                         className="my-[10px] rounded-[5px] border border-[#ccc] p-[10px]"
                      />
                  </div>
                  <img
+                     className="my-[10px] h-[200px] w-[200px] max-w-full rounded-[5px] object-cover"
                      src={
                          file
                          ? URL.createObjectURL(file)
                          : 'https://placehold.co/200?text=Choose+image'
                      }
                      alt="preview"
-                     width="200"
                  />
                  <button
+                     className="my-[10px] cursor-pointer rounded-[5px] border-0 bg-[#363636] p-[10px] text-white"
                      type="submit"
                      disabled={file && inputs.title.length > 3 ? false : true}
                  >

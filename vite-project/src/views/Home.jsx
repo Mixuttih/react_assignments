@@ -10,16 +10,16 @@ const Home = () => {
     <TempCounter />
 
       <h2>My Media</h2>
-       <table>
+       <table className="w-full border-collapse">
          <thead>
            <tr>
-             <th>Thumbnail</th>
-             <th>Title</th>
-             <th>Description</th>
-             <th>Owner</th>
-             <th>Created</th>
-             <th>Size</th>
-             <th>Type</th>
+             <th className="border border-[#ccc] p-4 text-center">Thumbnail</th>
+             <th className="border border-[#ccc] p-4 text-center">Title</th>
+             <th className="border border-[#ccc] p-4 text-center">Description</th>
+             <th className="border border-[#ccc] p-4 text-center">Owner</th>
+             <th className="border border-[#ccc] p-4 text-center">Created</th>
+             <th className="border border-[#ccc] p-4 text-center">Size</th>
+             <th className="border border-[#ccc] p-4 text-center">Type</th>
            </tr>
          </thead>
          <tbody>

@@ -9,15 +9,15 @@ import {useNavigate} from 'react-router';
         key={item.media_id}
         onClick={() => navigate('/single', {state: {item}})}
       >
-        <td>
-          <img src={item.thumbnail} alt={item.title} />
+        <td className="border border-[#ccc] p-4 text-center">
+          <img className="h-[200px] w-[260px] max-w-full object-cover" src={item.thumbnail} alt={item.title} />
         </td>
-        <td>{item.title}</td>
-        <td>{item.description}</td>
-        <td>{item.username}</td>
-        <td>{new Date(item.created_at).toLocaleString('fi-FI')}</td>
-        <td>{item.filesize}</td>
-        <td>{item.media_type}</td>
+        <td className="border border-[#ccc] p-4 text-center">{item.title}</td>
+        <td className="border border-[#ccc] p-4 text-center">{item.description}</td>
+        <td className="border border-[#ccc] p-4 text-center">{item.username}</td>
+        <td className="border border-[#ccc] p-4 text-center">{new Date(item.created_at).toLocaleString('fi-FI')}</td>
+        <td className="border border-[#ccc] p-4 text-center">{item.filesize}</td>
+        <td className="border border-[#ccc] p-4 text-center">{item.media_type}</td>
       </tr>
    );
  };

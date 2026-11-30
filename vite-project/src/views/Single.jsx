@@ -9,7 +9,7 @@ const Single = () => {
     return (
       <div>
         <p>Media item not found.</p>
-        <button onClick={() => navigate(-1)}>Go back</button>
+        <button className="my-[10px] cursor-pointer rounded-[5px] border-0 bg-[#363636] p-[10px] text-white" onClick={() => navigate(-1)}>Go back</button>
       </div>
     );
   }
@@ -19,10 +19,10 @@ const Single = () => {
 
   return (
     <div>
-      <button onClick={() => navigate(-1)}>Go back</button>
+      <button className="my-[10px] cursor-pointer rounded-[5px] border-0 bg-[#363636] p-[10px] text-white" onClick={() => navigate(-1)}>Go back</button>
       <h2>{item.title}</h2>
-      {isImage && <img src={item.filename} alt={item.title} />}
-      {isVideo && <video src={item.filename} controls />}
+      {isImage && <img className="max-w-full" src={item.filename} alt={item.title} />}
+      {isVideo && <video className="h-1/2 max-w-full object-contain" src={item.filename} controls />}
       <p>{item.description}</p>
       <p>Owner: {item.username}</p>
       <p>Created: {new Date(item.created_at).toLocaleString('fi-FI')}</p>

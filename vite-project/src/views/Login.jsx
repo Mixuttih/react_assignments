@@ -8,7 +8,7 @@ const Login = () => {
   return (
     <>
        {showLogin ? <LoginForm/> : <RegisterForm/>}
-       <button type="button" onClick={() => setShowLogin(!showLogin)}>
+       <button className="my-[10px] cursor-pointer rounded-[5px] border-0 bg-[#363636] p-[10px] text-white" type="button" onClick={() => setShowLogin(!showLogin)}>
          {showLogin ? 'Register' : 'Login'}
        </button>
      </>
