@@ -41,7 +41,29 @@ const useMedia = () => {
     return fetchData(`${MEDIA_API}/media`, fetchOptions);
  };
 
-  return {mediaArray, postMedia};
+  const deleteMedia = async (mediaId, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    return fetchData(`${MEDIA_API}/media/${mediaId}`, fetchOptions);
+  };
+
+  const modifyMedia = async (mediaId, mediaData, token) => {
+    const fetchOptions = {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(mediaData),
+    };
+    return fetchData(`${MEDIA_API}/media/${mediaId}`, fetchOptions);
+  };
+
+  return {mediaArray, postMedia, deleteMedia, modifyMedia};
 };
 
 const useAuthentication = () => {
