@@ -1,3 +1,5 @@
+import Likes from './Likes.jsx';
+
 const SingleView = ({item, setSelectedItem}) => {
   if (!item) {
     return null;
@@ -28,6 +30,7 @@ const SingleView = ({item, setSelectedItem}) => {
       <p>Owner: {item.username}</p>
       <p>Created: {new Date(item.created_at).toLocaleString('fi-FI')}</p>
       <p>Type: {item.media_type}</p>
+      <Likes mediaId={item.media_id} />
     </dialog>
   );
 };

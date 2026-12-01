@@ -66,6 +66,47 @@ const useMedia = () => {
   return {mediaArray, postMedia, deleteMedia, modifyMedia};
 };
 
+const useLike = () => {
+  const MEDIA_API = import.meta.env.VITE_MEDIA_API;
+
+  const postLike = useCallback(async (mediaId, token) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({media_id: mediaId}),
+    };
+    return fetchData(`${MEDIA_API}/likes`, fetchOptions);
+  }, [MEDIA_API]);
+
+  const deleteLike = useCallback(async (likeId, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    return fetchData(`${MEDIA_API}/likes/${likeId}`, fetchOptions);
+  }, [MEDIA_API]);
+
+  const getLikeCountByMediaId = useCallback(async (mediaId) => (
+    fetchData(`${MEDIA_API}/likes/count/${mediaId}`)
+  ), [MEDIA_API]);
+
+  const getLikeByUser = useCallback(async (mediaId, token) => {
+    const fetchOptions = {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    return fetchData(`${MEDIA_API}/likes/bymedia/user/${mediaId}`, fetchOptions);
+  }, [MEDIA_API]);
+
+  return {postLike, deleteLike, getLikeCountByMediaId, getLikeByUser};
+};
+
 const useAuthentication = () => {
   const postLogin = async (inputs) => {
     const fetchOptions = {
@@ -128,4 +169,4 @@ const useFile = () => {
   return {postFile};
 };
 
-export {useMedia, useAuthentication, useUser, useFile};
+export {useMedia, useLike, useAuthentication, useUser, useFile};

@@ -3,7 +3,7 @@ import TempCounter from '../components/TempCounter.jsx';
 import {useMedia} from '../hooks/apiHooks.js';
 
 const Home = () => {
-  const {mediaArray, deleteMedia} = useMedia();
+  const {mediaArray, deleteMedia, modifyMedia} = useMedia();
 
   return (
     <>
@@ -25,7 +25,12 @@ const Home = () => {
          </thead>
          <tbody>
            {mediaArray.map((item) => (
-             <MediaRow key={item.media_id} item={item} deleteMedia={deleteMedia} />
+             <MediaRow
+               key={item.media_id}
+               item={item}
+               deleteMedia={deleteMedia}
+               modifyMedia={modifyMedia}
+             />
            ))}
          </tbody>
        </table>

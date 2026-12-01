@@ -1,4 +1,5 @@
 import {useLocation, useNavigate} from 'react-router';
+import Likes from '../components/Likes.jsx';
 
 const Single = () => {
   const navigate = useNavigate();
@@ -27,6 +28,7 @@ const Single = () => {
       <p>Owner: {item.username}</p>
       <p>Created: {new Date(item.created_at).toLocaleString('fi-FI')}</p>
       <p>Type: {item.media_type}</p>
+      <Likes mediaId={item.media_id} />
     </div>
   )
 }
